@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phone Number Entry</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>Enter your phone number</h1>
+        <p class="instructions">Please enter your 10-digit phone number using the keypad below.</p>
+
+        <label for="phone-number">Phone number</label>
+        <input type="tel" id="phone-number" placeholder="(000) 000-0000" readonly>
+
+        <div id="keypad" class="keypad">
+            <button type="button" class="number" data-number="1">1</button>
+            <button type="button" class="number" data-number="2">2</button>
+            <button type="button" class="number" data-number="3">3</button>
+            <button type="button" class="number" data-number="4">4</button>
+            <button type="button" class="number" data-number="5">5</button>
+            <button type="button" class="number" data-number="6">6</button>
+            <button type="button" class="number" data-number="7">7</button>
+            <button type="button" class="number" data-number="8">8</button>
+            <button type="button" class="number" data-number="9">9</button>
+            <button type="button" id="clear" class="action">Clear</button>
+            <button type="button" class="number" data-number="0">0</button>
+            <button type="button" id="backspace" class="action" aria-label="Backspace">&#9003;</button>
+        </div>
+
+        <button type="button" id="submit">Submit</button>
+        <p id="message" aria-live="polite"></p>
+    </main>
+</body>
+</html>
