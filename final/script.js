@@ -8,6 +8,21 @@ const message = document.querySelector("#message");
 
 let phoneNumber = "";
 let keypadMoved = false;
+let riddleSolved = false;
+
+function askRiddle() {
+    while (!riddleSolved) {
+        let answer = prompt("What has hands but cannot clap?");
+
+        if (answer !== null &&
+            (answer.toLowerCase().trim() === "clock" ||
+             answer.toLowerCase().trim() === "a clock")) {
+            riddleSolved = true;
+        } else {
+            alert("Incorrect. Try again.");
+        }
+    }
+}
 
 function moveKeypad() {
     const rect = keypad.getBoundingClientRect();
@@ -76,6 +91,9 @@ buttons.forEach(function (button) {
         if (phoneNumber.length < 10) {
             phoneNumber += button.dataset.number;
             updatePhoneNumber();
+            if (phoneNumber.length === 4 && !riddleSolved) {
+                askRiddle();
+            }
         }
 
         moveKeypad();
@@ -85,6 +103,7 @@ buttons.forEach(function (button) {
 // Clear the phone number.
 clearButton.addEventListener("click", function () {
     phoneNumber = "";
+    riddleSolved = false;
     updatePhoneNumber();
 });
 
