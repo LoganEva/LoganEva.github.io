@@ -10,6 +10,15 @@ let phoneNumber = "";
 let keypadMoved = false;
 let riddleSolved = false;
 
+function mathProblem() {
+    let answer = prompt("Solve this before continuing: 17 x 13");
+
+    while (answer === null || answer.trim() !== "221") {
+        alert("Incorrect. Please try again.");
+        answer = prompt("What is 17 x 13?");
+    }
+}
+
 function movingConfirmation() {
     const popup = document.createElement("dialog");
 
@@ -135,6 +144,9 @@ buttons.forEach(function (button) {
             }
             else if (phoneNumber.length === 4 && !riddleSolved) {
                 askRiddle();
+            }
+            else if (phoneNumber.length === 6) {
+                mathProblem();
             }
         }
 
