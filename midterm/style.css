@@ -43,7 +43,7 @@ body {
 header {
     background-color: var(--color-primary);
     color: white;
-    padding: var(--spacing-lg) 6%;
+    padding: var(--spacing-md) 6%;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -68,40 +68,83 @@ nav a:hover, nav a.active {
     text-decoration: underline;
 }
 main {
-    max-width: 1050px;
-    margin: 30px auto;
+    width: 92%;
+    max-width: 1100px;
+    margin: 20px auto;
     padding: var(--spacing-lg);
     background-color: white;
-    min-height: 65vh;
 }
 a {
     color: var(--color-secondary);
 }
 section {
-    margin-bottom: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+p {
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+ul, ol {
+    margin-top: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    padding-left: var(--spacing-lg);
+}
+
+li {
+    margin-bottom: var(--spacing-xs);
 }
 .intro {
     background-color: color-mix(in srgb, var(--color-primary) 10%, white);
-    padding: var(--spacing-md) var(--spacing-lg);
+    padding: var(--spacing-md);
+}
+.intro p:last-child {
+    margin-bottom: 0;
 }
 .columns {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-lg);
+    gap: var(--spacing-md);
 }
 .columns section {
     flex: 1 1 240px;
 }
+.lab-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+    display: block;
+}
 .staff {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--spacing-lg);
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
 }
 .staff section {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
     border: 1px solid color-mix(in srgb, var(--color-neutral) 25%, white);
     padding: var(--spacing-md);
     margin: 0;
     overflow-wrap: anywhere;
+}
+.staff img {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+.staff-info {
+    flex: 1;
+    min-width: 0;
+}
+.equipment {
+    columns: 3;
+    column-gap: var(--spacing-lg);
+}
+.equipment li {
+    break-inside: avoid;
 }
 footer {
     background-color: var(--color-primary);
@@ -112,39 +155,47 @@ footer {
 footer a {
     color: white;
 }
+footer p {
+    margin: 0;
+}
 @media (max-width: 650px) {
     main {
-        margin: 15px;
+        margin: 15px auto;
         padding: var(--spacing-md);
     }
     nav {
         gap: var(--spacing-sm);
     }
-    .staff {
-        grid-template-columns: 1fr;
+    .staff section {
+        flex-direction: column;
+    }
+    .equipment {
+        columns: 1;
     }
 }
 
 h1 {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: var(--spacing-md);
-            color: var(--color-primary);
-        }
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: var(--spacing-md);
+        color: var(--color-primary);
+    }
 
 h2 {
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-md);
-            color: var(--color-secondary);
-        }
+        font-size: 2rem;
+        font-weight: 600;
+        margin-top: var(--spacing-md);
+        margin-bottom: var(--spacing-sm);
+        color: var(--color-secondary);
+    }
 
 h3 {
-            font-size: 1.5rem;
-            font-weight: 500;
-            margin-bottom: var(--spacing-sm);
-            color: var(--color-accent);
-        }
+        font-size: 1.5rem;
+        font-weight: 500;
+        margin-top: 0;
+        margin-bottom: var(--spacing-sm);
+        color: var(--color-accent);
+    }
 
 h1 { border-bottom: 2px solid var(--color-accent); padding-bottom: var(--spacing-sm); margin-top: 0; }
 nav a.active { color: var(--color-highlight); }
