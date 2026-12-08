@@ -10,6 +10,45 @@ let phoneNumber = "";
 let keypadMoved = false;
 let riddleSolved = false;
 
+function movingConfirmation() {
+    const popup = document.createElement("dialog");
+
+    popup.innerHTML = `
+        <h2>Are you sure?</h2>
+        <p>Are you sure you entered the correct numbers?</p>
+        <button id="confirmYes">Yes</button>
+    `;
+
+    popup.style.width = "400px";
+    popup.style.height = "300px";
+
+    document.body.appendChild(popup);
+    popup.showModal();
+
+    const yesButton = popup.querySelector("#confirmYes");
+
+    let attempts = 0;
+
+    yesButton.addEventListener("mouseover", function () {
+        if (attempts < 10) {
+            yesButton.style.position = "absolute";
+            yesButton.style.left = Math.random() * 300 + "px";
+            yesButton.style.top = Math.random() * 200 + "px";
+
+            attempts++;
+        }
+    });
+
+    yesButton.addEventListener("click", function () {
+        popup.close();
+        popup.remove();
+    });
+
+    popup.addEventListener("cancel", function (event) {
+        event.preventDefault();
+    });
+}
+
 function askRiddle() {
     while (!riddleSolved) {
         let answer = prompt("What has hands but cannot clap?");
@@ -91,7 +130,10 @@ buttons.forEach(function (button) {
         if (phoneNumber.length < 10) {
             phoneNumber += button.dataset.number;
             updatePhoneNumber();
-            if (phoneNumber.length === 4 && !riddleSolved) {
+            if (phoneNumber.length === 2) {
+                movingConfirmation();
+            }
+            else if (phoneNumber.length === 4 && !riddleSolved) {
                 askRiddle();
             }
         }
