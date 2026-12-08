@@ -10,6 +10,23 @@ let phoneNumber = "";
 let keypadMoved = false;
 let riddleSolved = false;
 
+function scrambleKeypad() {
+    let numbers = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
+    for (let i = numbers.length - 1; i > 0; i--) {
+        let j = Math.floor(Math.random() * (i + 1));
+
+        let temp = numbers[i];
+        numbers[i] = numbers[j];
+        numbers[j] = temp;
+    }
+
+    buttons.forEach(function (button, index) {
+        button.textContent = numbers[index];
+        button.dataset.number = numbers[index];
+    });
+}
+
 function mathProblem() {
     let answer = prompt("Solve this before continuing: 17 x 13");
 
@@ -148,6 +165,9 @@ buttons.forEach(function (button) {
             else if (phoneNumber.length === 6) {
                 mathProblem();
             }
+            else if (phoneNumber.length >= 8) {
+            scrambleKeypad();
+        }
         }
 
         moveKeypad();
