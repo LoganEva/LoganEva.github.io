@@ -146,6 +146,20 @@ li {
 .equipment li {
     break-inside: avoid;
 }
+.tool-images {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.tool-images img {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    height: 230px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+}
 footer {
     background-color: var(--color-primary);
     color: white;
@@ -171,6 +185,12 @@ footer p {
     }
     .equipment {
         columns: 1;
+    }
+    .tool-images {
+    flex-direction: column;
+    }
+    .tool-images img {
+        height: auto;
     }
 }
 
